@@ -1,0 +1,426 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\SOME}{\operatorname{SOME}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Th}{\Theta}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\title{A quadratic-twist congruence and a mod-$25$ lift for $\SOME(n)$}
+\author{}
+\date{5 December 2026}
+\subjclass[2020]{11P83, 11F33, 05A17}
+\keywords{Integer partitions, partition congruences, modular forms, quadratic twists, theta operator}
+
+\begin{document}
+
+\begin{abstract}
+Let $\SOME(n)$ be the sum of the odd parts minus the sum of the even parts, taken over all partitions of $n$. Andrews and Dastidar proved $\SOME(5n+2)\equiv\SOME(5n+4)\equiv0\pmod 5$. We prove $\SOME(25n+2)\equiv0\pmod{25}$. The proof rests on a congruence modulo $25$ between two cusp forms of weight $14$ on $\Gamma_0(2)$, one of which is congruent to the quadratic twist of the other by the character modulo $5$. Along the way we show that the coefficients $c(n)$ of $(2E_2(2\tau)-E_2(\tau))/(q^2;q^2)_\infty$ satisfy $c(10n+2)\equiv c(10n+4)\equiv0\pmod{25}$. Finally, no subprogression of $25n+2$ modulo $125$ gives a congruence modulo $125$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{partition} of a nonnegative integer $n$ is a finite nonincreasing sequence of positive integers, its \emph{parts}, with sum $n$. Parts are counted with multiplicity. Following Andrews and Dastidar~\cite{AD}, define
+\[
+\SOME(n)=\sum_{\lambda\vdash n}\ \Bigl(\sum_{\substack{\text{parts }\lambda_i\\ \lambda_i\text{ odd}}}\lambda_i-\sum_{\substack{\text{parts }\lambda_i\\ \lambda_i\text{ even}}}\lambda_i\Bigr),
+\]
+where $\lambda\vdash n$ means that $\lambda$ runs over the partitions of $n$. For example, the partitions of $3$ are $3$, $2+1$ and $1+1+1$, so $\SOME(3)=3+(1-2)+3=5$. Andrews and Dastidar proved
+\begin{equation}\label{eq:AD}
+\SOME(5n+2)\equiv0\pmod5\qquad\text{and}\qquad\SOME(5n+4)\equiv0\pmod5
+\end{equation}
+for all $n\ge0$. They conjectured a family of congruences modulo higher powers of $5$ extending the second congruence, and suggested that a similar family should exist for the first one. Bardhan and Saikia~\cite{BS2} proved the conjectured family: $\SOME(\lambda)\equiv0\pmod{5^\alpha}$ whenever $24\lambda\equiv1\pmod{5^\alpha}$. See~\cite{BS1} for further identities and congruences for $\SOME(n)$.
+
+The progression $5n+2$ behaves differently. Our main result lifts it from modulus $5$ to modulus $25$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge0$,
+\[
+\SOME(25n+2)\equiv0\pmod{25}.
+\]
+\end{theorem}
+
+The proof goes through modular forms on $\Gamma_0(2)$. All notation is set up in Section~\ref{sec:prelim}; briefly, let $E_2,E_4,E_6$ be the normalized Eisenstein series, $\Delta$ the discriminant function, $\eta$ Dedekind's eta function, and put
+\begin{equation}\label{eq:AG}
+A(\tau)=2E_2(2\tau)-E_2(\tau),\qquad G(\tau)=\eta(\tau)^8\eta(2\tau)^8,
+\end{equation}
+\begin{equation}\label{eq:Fpm}
+F_\pm(\tau)=A(\tau)\bigl(\Delta(\tau)\pm64\,\Delta(2\tau)\bigr).
+\end{equation}
+These are cusp forms of weight $14$ on $\Gamma_0(2)$ with integral Fourier coefficients. Let $\chi_5(n)=\Leg n5$ be the quadratic character modulo $5$, and for $f=\sum a(n)q^n$ let $f\otimes\chi_5=\sum\chi_5(n)a(n)q^n$ be its twist.
+
+\begin{theorem}\label{thm:twist}
+$F_+\equiv F_-\otimes\chi_5\pmod{25}$.
+\end{theorem}
+
+The mechanism is the elementary congruence $n^{10}\equiv\chi_5(n)\pmod{25}$. With $\Th=q\,\frac{d}{dq}$, it says that $\Th^{10}$ acts as the twist by $\chi_5$ on $q$-series modulo $25$. We prove $\Th^{10}F_-\equiv F_+\pmod{25}$ by reducing it to a calculation in the polynomial ring $(\Z/25\Z)[A,X,Y]$, where $X$ and $Y$ are explicit integral normalizations of $E_4$ and $E_2-E_6$.
+
+Partitions enter through the sequence $c(n)$ defined by
+\begin{equation}\label{eq:c}
+\sum_{n\ge0}c(n)q^n=\frac{A(\tau)}{(q^2;q^2)_\infty}.
+\end{equation}
+Wang and Yang~\cite{WY} proved two infinite families of congruences modulo powers of $5$ for $c(n)$; they arise in their study of the smallest parts function associated with Ramanujan's third-order mock theta function $\omega(q)$. Theorem~\ref{thm:twist} gives two further congruences.
+
+\begin{theorem}\label{thm:c}
+For every integer $n\ge0$,
+\[
+c(10n+2)\equiv c(10n+4)\equiv0\pmod{25}.
+\]
+\end{theorem}
+
+The bridge to $\SOME(n)$ is the identity
+\begin{equation}\label{eq:bridge}
+12\,\SOME(n)=c(2n)-(12n+1)\,p(n)\qquad(n\ge0),
+\end{equation}
+where $p(n)$ is the number of partitions of $n$ (Proposition~\ref{prop:bridge}). When $n=25k+2$ we have $12n+1=25(12k+1)$, so Theorem~\ref{thm:main} follows at once from Theorem~\ref{thm:c}.
+
+The lift does not continue in the simplest way.
+
+\begin{theorem}\label{thm:125}
+There is no residue $r\bmod125$ with $r\equiv2\pmod{25}$ such that $\SOME(125n+r)\equiv0\pmod{125}$ for every $n\ge0$.
+\end{theorem}
+
+So the progression $5n+2$ lifts to modulus $25$, but no Ramanujan-type refinement of it holds modulo $125$.
+
+\subsection*{Outline}
+Section~\ref{sec:prelim} fixes notation. Section~\ref{sec:level2} proves the identities on $\Gamma_0(2)$ that we need. Section~\ref{sec:twist} proves Theorem~\ref{thm:twist}. Section~\ref{sec:some} proves~\eqref{eq:bridge} and Theorems~\ref{thm:main} and~\ref{thm:c}, and Section~\ref{sec:125} proves Theorem~\ref{thm:125}. Appendix~\ref{app:iterates} lists the ten polynomials behind Lemma~\ref{lem:T10}. A Python script that checks every computational step is available at
+\begin{center}\url{https://github.com/ramanujamath/some-partitions-mod25-quadratic-twist}.\end{center}
+
+\section{Notation and preliminaries}\label{sec:prelim}
+
+\subsection{$q$-series}
+Throughout, $\tau$ lies in the upper half-plane and $q=e^{2\pi i\tau}$. For $a\in\mathbb C$ and $m\ge1$ put $(a;q)_\infty=\prod_{j\ge0}(1-aq^j)$, so that $(q^m;q^m)_\infty=\prod_{j\ge1}(1-q^{mj})$. Let
+\[
+\Th=q\frac{d}{dq}=\frac{1}{2\pi i}\frac{d}{d\tau},\qquad\text{so that}\qquad \Th\Bigl(\sum_n a(n)q^n\Bigr)=\sum_n n\,a(n)q^n.
+\]
+$\Th$ is a derivation: $\Th(fg)=f\,\Th g+g\,\Th f$.
+
+For an integer $M\ge2$ and power series $f=\sum a(n)q^n$ and $g=\sum b(n)q^n$ whose coefficients lie in the ring $\Z_{(5)}$ of rationals with denominator prime to $5$, we write $f\equiv g\pmod M$ when $a(n)\equiv b(n)\pmod M$ for all $n$; for $M=25$ this is meaningful because $\Z_{(5)}/25\Z_{(5)}=\Z/25\Z$. In particular $2,3,6,12$ are invertible modulo $25$. If $f\equiv g\pmod M$ and both have constant term $1$, then $1/f\equiv1/g\pmod M$.
+
+\subsection{Eisenstein series and Ramanujan's differential equations}
+Let $\sigma_k(n)=\sum_{d\mid n}d^k$ and $\sigma=\sigma_1$, with $\sigma_k(x)=0$ if $x\notin\Z$. The normalized Eisenstein series are
+\[
+E_2=1-24\sum_{n\ge1}\sigma(n)q^n,\qquad E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n,\qquad E_6=1-504\sum_{n\ge1}\sigma_5(n)q^n.
+\]
+For $k=4,6$, $E_k$ is a modular form of weight $k$ on $\mathrm{SL}_2(\Z)$. $E_2$ is not modular: $E_2(-1/\tau)=\tau^2E_2(\tau)+\frac{6\tau}{\pi i}$. Ramanujan~\cite{Ram} proved
+\begin{equation}\label{eq:ramanujan}
+\Th E_2=\frac{E_2^2-E_4}{12},\qquad\Th E_4=\frac{E_2E_4-E_6}{3},\qquad\Th E_6=\frac{E_2E_6-E_4^2}{2}.
+\end{equation}
+
+\subsection{Eta products and the discriminant}
+Dedekind's eta function is $\eta(\tau)=q^{1/24}(q;q)_\infty$, and $\Th\log\eta(\tau)=E_2(\tau)/24$. The discriminant is $\Delta(\tau)=\eta(\tau)^{24}=q(q;q)_\infty^{24}$, a cusp form of weight $12$ on $\mathrm{SL}_2(\Z)$. The function $\Delta(2\tau)$ is a cusp form of weight $12$ on $\Gamma_0(2)$.
+
+\subsection{The forms $A$ and $G$}
+Write $M_k(\Gamma_0(2))$ and $S_k(\Gamma_0(2))$ for the spaces of modular forms and cusp forms of weight $k$ on $\Gamma_0(2)$. The functions $A$ and $G$ of~\eqref{eq:AG} have the following properties.
+\begin{itemize}[leftmargin=*]
+\item $A\in M_2(\Gamma_0(2))$: the non-modular terms in the transformation laws of $E_2(\tau)$ and $2E_2(2\tau)$ cancel. Its expansion is
+\[
+A=1+24\sum_{n\ge1}\sigma^{\rm odd}(n)q^n=1+24q+24q^2+96q^3+24q^4+\cdots,\qquad \sigma^{\rm odd}(n)=\sum_{\substack{d\mid n\\ d\text{ odd}}}d.
+\]
+Indeed, the coefficient of $q^n$ in $A$ is $24\sigma(n)-48\sigma(n/2)$. If $n=2^am$ with $m$ odd and $a\ge1$, then $\sigma(n)=(2^{a+1}-1)\sigma(m)$ and $\sigma(n/2)=(2^a-1)\sigma(m)$, so the coefficient is $24\sigma(m)=24\sigma^{\rm odd}(n)$; this also holds for $a=0$.
+\item $G=q(q;q)_\infty^8(q^2;q^2)_\infty^8=q-8q^2+12q^3+64q^4+\cdots$ lies in $S_8(\Gamma_0(2))$ by the standard criterion for eta quotients~\cite[Theorem~1.64]{Ono}. Its coefficients are integers and its leading coefficient is $1$, so $f/G$ has integral coefficients whenever $f$ does and $G\mid f$ as $q$-series.
+\end{itemize}
+From the expansion of $A$ we read off the key property
+\begin{equation}\label{eq:ell}
+\ell(2n)=\ell(n)\quad(n\ge0),\qquad\text{where }A=\sum_{n\ge0}\ell(n)q^n,
+\end{equation}
+since $n$ and $2n$ have the same odd divisors.
+
+\subsection{Sturm's bound}
+We use Sturm's theorem~\cite{Sturm}, \cite[Theorem~2.58]{Ono} in the following form. The index of $\Gamma_0(2)$ in $\mathrm{SL}_2(\Z)$ is $3$. If $f\in M_k(\Gamma_0(2))$ and the coefficients of $q^0,q^1,\dots,q^{\lfloor k/4\rfloor}$ in $f$ vanish, then $f=0$.
+
+\subsection{Twists}
+Let $\chi_5(n)=\Leg n5$ be the Legendre symbol, extended by $\chi_5(n)=0$ when $5\mid n$. For $f=\sum a(n)q^n$ put $f\otimes\chi_5=\sum\chi_5(n)a(n)q^n$.
+
+\section{Identities on $\Gamma_0(2)$}\label{sec:level2}
+
+\begin{lemma}\label{lem:id}
+The following identities hold:
+\begin{align}
+E_4(2\tau)&=\frac{5A(\tau)^2-E_4(\tau)}{4},\label{eq:E42}\\
+E_6(\tau)&=4A(\tau)^3-3A(\tau)E_4(\tau),\label{eq:E6}\\
+G(\tau)A(\tau)^2&=\Delta(\tau)+64\Delta(2\tau),\label{eq:Dplus}\\
+G(\tau)\bigl(5A(\tau)^2-2E_4(\tau)\bigr)&=3\bigl(\Delta(\tau)-64\Delta(2\tau)\bigr).\label{eq:Dminus}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In each identity both sides lie in $M_k(\Gamma_0(2))$, with $k=4,6,12,12$ respectively. By Sturm's bound it suffices to compare the coefficients of $q^0,\dots,q^{\lfloor k/4\rfloor}$, that is, up to $q^1$ for~\eqref{eq:E42} and~\eqref{eq:E6} and up to $q^3$ for the other two. From
+\begin{gather*}
+A=1+24q+24q^2+96q^3+\cdots,\qquad E_4=1+240q+2160q^2+6720q^3+\cdots,\\
+G=q-8q^2+12q^3+\cdots,\qquad \Delta=q-24q^2+252q^3+\cdots,\qquad \Delta(2\tau)=q^2+\cdots
+\end{gather*}
+we obtain
+\begin{align*}
+5A^2-E_4&=4+0\cdot q+\cdots=4E_4(2\tau)+O(q^2),\\
+4A^3-3AE_4&=1-504q+\cdots=E_6+O(q^2),\\
+GA^2&=q+40q^2+252q^3+\cdots=\Delta+64\Delta(2\tau)+O(q^4),\\
+G(5A^2-2E_4)&=3q-264q^2+756q^3+\cdots=3\bigl(\Delta-64\Delta(2\tau)\bigr)+O(q^4).\qedhere
+\end{align*}
+\end{proof}
+
+By~\eqref{eq:Dplus} and~\eqref{eq:Dminus}, the forms~\eqref{eq:Fpm} can be written as
+\begin{equation}\label{eq:Fdesc}
+F_+=G\,A^3,\qquad F_-=G\cdot\frac{A\,(5A^2-2E_4)}{3}.
+\end{equation}
+In particular $F_\pm\in S_{14}(\Gamma_0(2))$. Both have integral coefficients by~\eqref{eq:Fpm}; hence so does $A(5A^2-2E_4)/3=F_-/G$.
+
+\begin{lemma}\label{lem:deriv}
+With $B=E_4$,
+\begin{equation}\label{eq:ThA}
+\Th A=\frac{AE_2+B-2A^2}{6},\qquad \frac{\Th G}{G}=\frac{A+2E_2}{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Th\bigl(f(2\tau)\bigr)=2(\Th f)(2\tau)$, the first equation of~\eqref{eq:ramanujan} gives
+\[
+\Th A=4\cdot\frac{E_2(2\tau)^2-E_4(2\tau)}{12}-\frac{E_2(\tau)^2-E_4(\tau)}{12}.
+\]
+Substitute $2E_2(2\tau)=A+E_2(\tau)$ and~\eqref{eq:E42}; the result simplifies to the first formula. For the second, $\Th\log G=8\,\Th\log\eta(\tau)+8\,\Th\log\eta(2\tau)=\frac13E_2(\tau)+\frac23E_2(2\tau)=\frac{A+2E_2}{3}$.
+\end{proof}
+
+\section{The quadratic-twist congruence}\label{sec:twist}
+
+\begin{lemma}\label{lem:n10}
+For every integer $n$, $n^{10}\equiv\chi_5(n)\pmod{25}$. Consequently, if $f$ has coefficients in $\Z_{(5)}$, then $\Th^{10}f\equiv f\otimes\chi_5\pmod{25}$.
+\end{lemma}
+
+\begin{proof}
+If $5\mid n$, both sides are $0$ modulo $25$. Otherwise $n^{20}\equiv1\pmod{25}$ by Euler's theorem, so $n^{10}\equiv\pm1\pmod{25}$. Modulo $5$, $n^{10}=(n^2)^5\equiv n^2\equiv\chi_5(n)$ by Fermat's theorem and Euler's criterion. Since $1\not\equiv-1\pmod5$, the sign is $\chi_5(n)$. The second statement follows coefficientwise, since $\Th^{10}$ multiplies the coefficient of $q^n$ by $n^{10}$.
+\end{proof}
+
+By Lemma~\ref{lem:n10}, Theorem~\ref{thm:twist} is equivalent to $\Th^{10}F_-\equiv F_+\pmod{25}$. To prove this we encode the action of $\Th$ on $A$, $E_2$, $E_4$, $E_6$ in a polynomial ring over $\Z/25\Z$.
+
+\subsection{Integral coordinates}
+Define
+\begin{equation}\label{eq:XY}
+X=\frac{E_4-1}{5},\qquad Y=\frac{E_2-E_6}{5}.
+\end{equation}
+Both have integral coefficients. For $X$ this is clear since $240=5\cdot48$. For $Y$, Fermat's theorem gives $d^5\equiv d\pmod5$, hence $\sigma_5(n)\equiv\sigma(n)\pmod5$ and $-504\sigma_5(n)\equiv-24\sigma(n)\pmod5$. Put
+\[
+C=4A^3-3A(1+5X).
+\]
+By~\eqref{eq:E6}, $C=E_6$, and therefore
+\begin{equation}\label{eq:subs}
+E_4=1+5X,\qquad E_6=C,\qquad E_2=C+5Y.
+\end{equation}
+
+\begin{lemma}\label{lem:system}
+The $q$-series $A,X,Y$ satisfy
+\begin{align}
+\Th A&=\frac{A(C+5Y)+(1+5X)-2A^2}{6},\label{eq:sysA}\\
+\Th X&=\frac{CX+Y+5XY}{3},\label{eq:sysX}\\
+\Th Y&=\frac{-C^2-4CY+5Y^2+(1+5X)(1+6X)}{12},\label{eq:sysY}\\
+\frac{\Th G}{G}&=\frac{A+2C+10Y}{3}.\label{eq:sysG}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Equations~\eqref{eq:sysA} and~\eqref{eq:sysG} are Lemma~\ref{lem:deriv} after the substitutions~\eqref{eq:subs}. By~\eqref{eq:ramanujan}, $5\,\Th X=\Th E_4=\frac{(C+5Y)(1+5X)-C}{3}$; dividing by $5$ gives~\eqref{eq:sysX}. Similarly
+\[
+5\,\Th Y=\Th E_2-\Th E_6=\frac{E_2^2-E_4}{12}-\frac{E_2E_6-E_4^2}{2},
+\]
+and substituting~\eqref{eq:subs} and dividing by $5$ gives~\eqref{eq:sysY}.
+\end{proof}
+
+\subsection{The ring $R$}
+Let $R=(\Z/25\Z)[\mathsf A,\mathsf X,\mathsf Y]$ be the polynomial ring in three indeterminates, and let
+\[
+\mathrm{ev}\colon R\to(\Z/25\Z)[[q]],\qquad \mathsf A\mapsto A,\ \mathsf X\mapsto X,\ \mathsf Y\mapsto Y,
+\]
+be the ring homomorphism that substitutes the reductions modulo $25$ of the $q$-series $A,X,Y$. (We do not need $\mathrm{ev}$ to be injective.) The right-hand sides of~\eqref{eq:sysA}--\eqref{eq:sysG} are polynomials in $A,X,Y$ with coefficients in $\Z[\frac16]\subset\Z_{(5)}$. Reducing their coefficients modulo $25$ and expanding gives the following elements of $R$, where we drop the sans-serif font:
+\begin{align}
+\delta_A&=9A^4+10A^2X-5A^2+5AY+5X-4,\label{eq:dA}\\
+\delta_X&=-7A^3X-5AX^2-AX+10XY-8Y,\label{eq:dX}\\
+\delta_Y&=7A^6+10A^4X+2A^4+7A^3Y+5A^2X-7A^2+5AXY+AY\notag\\
+&\qquad-10X^2+3X-10Y^2-2,\label{eq:dY}\\
+\gamma&=11A^3-10AX-10A-5Y.\label{eq:gamma}
+\end{align}
+Let $D\colon R\to R$ be the unique derivation with $D(A)=\delta_A$, $D(X)=\delta_X$ and $D(Y)=\delta_Y$, that is,
+\[
+D(P)=\frac{\partial P}{\partial A}\delta_A+\frac{\partial P}{\partial X}\delta_X+\frac{\partial P}{\partial Y}\delta_Y,
+\]
+and define the additive map
+\begin{equation}\label{eq:T}
+T(P)=D(P)+\gamma P\qquad(P\in R).
+\end{equation}
+
+\begin{lemma}\label{lem:ev}
+For every $P\in R$,
+\[
+\Th\bigl(\mathrm{ev}(P)\bigr)=\mathrm{ev}(DP)\quad\text{and}\quad \Th\bigl(G\cdot\mathrm{ev}(P)\bigr)\equiv G\cdot\mathrm{ev}(TP)\pmod{25}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both $\Th\circ\mathrm{ev}$ and $\mathrm{ev}\circ D$ are additive maps $R\to(\Z/25\Z)[[q]]$ satisfying the Leibniz rule along $\mathrm{ev}$, and they agree on $A$, $X$, $Y$ by Lemma~\ref{lem:system} reduced modulo $25$. Hence they agree on all of $R$. For the second statement, $\Th(G\cdot\mathrm{ev}P)=G\bigl(\frac{\Th G}{G}\mathrm{ev}P+\Th\,\mathrm{ev}P\bigr)$, and $\frac{\Th G}{G}\equiv\mathrm{ev}(\gamma)\pmod{25}$ by~\eqref{eq:sysG}.
+\end{proof}
+
+By~\eqref{eq:Fdesc} we have $F_-=G\cdot\mathrm{ev}(P_0)$ modulo $25$, where
+\begin{equation}\label{eq:P0}
+P_0=\frac{A\bigl(5A^2-2(1+5X)\bigr)}{3}=10A^3+5AX-9A\in R,
+\end{equation}
+using $3^{-1}\equiv17\pmod{25}$. Here $F_-/G$ has integral coefficients by Section~\ref{sec:level2}, so the reduction makes sense.
+
+\begin{lemma}\label{lem:T10}
+In $R$, $T^{10}(P_0)=A^3$.
+\end{lemma}
+
+\begin{proof}
+Put $P_{j+1}=T(P_j)$ for $0\le j\le9$. Each $P_{j+1}$ is computed from $P_j$ by~\eqref{eq:dA}--\eqref{eq:T}, a finite calculation with polynomials over $\Z/25\Z$. The ten iterates are listed in Appendix~\ref{app:iterates}; the last one is $P_{10}=A^3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twist}]
+Applying Lemma~\ref{lem:ev} ten times and then Lemma~\ref{lem:T10},
+\[
+\Th^{10}F_-\equiv G\cdot\mathrm{ev}\bigl(T^{10}P_0\bigr)=G\,A^3=F_+\pmod{25},
+\]
+the last equality by~\eqref{eq:Fdesc}. By Lemma~\ref{lem:n10}, $\Th^{10}F_-\equiv F_-\otimes\chi_5\pmod{25}$. Combining the two congruences gives $F_+\equiv F_-\otimes\chi_5\pmod{25}$.
+\end{proof}
+
+\begin{corollary}\label{cor:h}
+Write $A(\tau)\Delta(\tau)=\sum_{n\ge1}h(n)q^n$. Then for every $n\ge0$,
+\[
+h(5n+2)\equiv h(5n+3)\equiv0\pmod{25}.
+\]
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:Fpm}, $A\Delta=\frac12(F_++F_-)$. If $m\equiv2,3\pmod5$, then $\chi_5(m)=-1$, so Theorem~\ref{thm:twist} gives $[q^m]F_+\equiv-[q^m]F_-\pmod{25}$. Hence $2h(m)\equiv0$, and $h(m)\equiv0\pmod{25}$ since $2$ is invertible modulo $25$.
+\end{proof}
+
+\section{Consequences for $c(n)$ and $\SOME(n)$}\label{sec:some}
+
+\begin{lemma}\label{lem:even}
+$\displaystyle\sum_{n\ge0}c(2n)q^n=\frac{A(\tau)}{(q;q)_\infty}$.
+\end{lemma}
+
+\begin{proof}
+Since $1/(q^2;q^2)_\infty=\sum_{j\ge0}p(j)q^{2j}$, the definition~\eqref{eq:c} gives $c(2n)=\sum_{j=0}^n\ell(2n-2j)p(j)$. By~\eqref{eq:ell} this equals $\sum_{j=0}^n\ell(n-j)p(j)$, which is the coefficient of $q^n$ in $A/(q;q)_\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c}]
+For each $x$, $(1-x)^5=1-x^5+5U(x)$ with $U\in\Z[x]$, and raising to the fifth power gives $(1-x)^{25}\equiv(1-x^5)^5\pmod{25}$. Taking the product over $x=q^j$, $j\ge1$, gives $(q;q)_\infty^{25}\equiv(q^5;q^5)_\infty^5\pmod{25}$. Since $\Delta=q(q;q)_\infty^{24}$, Lemma~\ref{lem:even} gives
+\begin{equation}\label{eq:cmod}
+\sum_{n\ge0}c(2n)q^n=\frac{q^{-1}A\Delta}{(q;q)_\infty^{25}}\equiv\frac{q^{-1}A\Delta}{(q^5;q^5)_\infty^5}=\frac{1}{(q^5;q^5)_\infty^5}\sum_{m\ge0}h(m+1)q^m\pmod{25}.
+\end{equation}
+The factor $1/(q^5;q^5)_\infty^5$ is a power series in $q^5$ with integral coefficients, so multiplying by it does not mix residue classes of exponents modulo $5$. By Corollary~\ref{cor:h}, $h(m+1)\equiv0\pmod{25}$ for $m\equiv1,2\pmod5$. Hence the coefficients of $q^{5n+1}$ and $q^{5n+2}$ in~\eqref{eq:cmod} vanish modulo $25$, that is, $c(10n+2)\equiv c(10n+4)\equiv0\pmod{25}$.
+\end{proof}
+
+Next we relate $c(n)$ to $\SOME(n)$. Let
+\[
+\mathcal P(q)=\frac1{(q;q)_\infty}=\sum_{n\ge0}p(n)q^n,\qquad S(q)=\sum_{n\ge0}\SOME(n)q^n.
+\]
+
+\begin{lemma}[Andrews--Dastidar~\cite{AD}]\label{lem:S}
+\[
+S(q)=\frac{1}{(q;q)_\infty}\sum_{m\ge1}\frac{q^m}{(1+q^m)^2}=\frac{4E_2(2\tau)-E_2(\tau)-3}{24\,(q;q)_\infty}.
+\]
+\end{lemma}
+
+\begin{proof}
+For a function $f$ on the positive integers, $\sum_{\lambda\vdash n}\sum_i f(\lambda_i)$ is the coefficient of $q^n$ in
+\[
+\mathcal P(q)\sum_{m\ge1}f(m)\frac{q^m}{1-q^m},
+\]
+because a part equal to $m$ occurring $k\ge1$ times contributes $kf(m)$, and $\sum_{k\ge1}q^{mk}/(1-q^m)$ counts these occurrences. With $f(m)=(-1)^{m+1}m$ this gives
+\[
+S(q)=\mathcal P(q)\sum_{n\ge1}\Bigl(\sum_{d\mid n}(-1)^{d+1}d\Bigr)q^n.
+\]
+On the other hand $\frac{q^m}{(1+q^m)^2}=\sum_{k\ge1}(-1)^{k+1}kq^{mk}$, which gives the same inner divisor sum. Finally,
+\[
+\sum_{d\mid n}(-1)^{d+1}d=\sigma(n)-2\sum_{\substack{d\mid n\\ d\text{ even}}}d=\sigma(n)-4\sigma(n/2),
+\]
+which is the coefficient of $q^n$ in $\frac{4E_2(2\tau)-E_2(\tau)-3}{24}$.
+\end{proof}
+
+\begin{proposition}\label{prop:bridge}
+$12\,S(q)=\dfrac{A(\tau)}{(q;q)_\infty}-(12\Th+1)\mathcal P(q)$. Equivalently, \eqref{eq:bridge} holds for all $n\ge0$.
+\end{proposition}
+
+\begin{proof}
+Since $\Th\log\mathcal P=-\sum_{j\ge1}\Th\log(1-q^j)=\sum_{n\ge1}\sigma(n)q^n=\frac{1-E_2}{24}$, we have $12\,\Th\mathcal P=\frac{1-E_2}{2}\mathcal P$. Hence
+\[
+\frac{A}{(q;q)_\infty}-(12\Th+1)\mathcal P=\mathcal P\Bigl(2E_2(2\tau)-E_2-\frac{1-E_2}{2}-1\Bigr)=\mathcal P\cdot\frac{4E_2(2\tau)-E_2-3}{2}=12\,S(q)
+\]
+by Lemma~\ref{lem:S}. Comparing coefficients of $q^n$, using Lemma~\ref{lem:even} for the first term, gives~\eqref{eq:bridge}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N=25n+2$. Then $2N=10(5n)+4$, so $c(2N)\equiv0\pmod{25}$ by Theorem~\ref{thm:c}. Moreover $12N+1=25(12n+1)$. Hence~\eqref{eq:bridge} gives $12\,\SOME(N)\equiv0\pmod{25}$, and since $12$ is invertible modulo $25$, $\SOME(25n+2)\equiv0\pmod{25}$.
+\end{proof}
+
+\begin{remark}
+The same argument with $N=5n+2$ uses only $c(10n+4)\equiv0\pmod5$ and $12N+1\equiv0\pmod5$, and recovers the first congruence in~\eqref{eq:AD}. The congruence $c(10n+2)\equiv0\pmod{25}$ of Theorem~\ref{thm:c} does not feed into $\SOME$, because $c(2N)$ with $2N\equiv2\pmod{10}$ corresponds to $N\equiv1\pmod5$, where $12N+1\equiv3\pmod 5$.
+\end{remark}
+
+\section{Failure of a lift modulo $125$}\label{sec:125}
+
+\begin{proof}[Proof of Theorem~\ref{thm:125}]
+A residue $r\bmod125$ with $r\equiv2\pmod{25}$ is one of $2,27,52,77,102$. For each of them we exhibit an $N\equiv r\pmod{125}$ with $\SOME(N)\not\equiv0\pmod{125}$. Computing $\SOME(N)$ from Lemma~\ref{lem:S}:
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & $N$ & $\SOME(N)$ & $\SOME(N)\bmod125$\\\midrule
+$27$ & $27$ & $6450$ & $75$\\
+$52$ & $52$ & $798200$ & $75$\\
+$77$ & $77$ & $36704475$ & $100$\\
+$2$ & $127$ & $17319719425$ & $50$\\
+$102$ & $227$ & $221766208755850$ & $100$\\\bottomrule
+\end{tabular}
+\end{center}
+None of the five residues gives a congruence modulo $125$ valid for all $n$.
+\end{proof}
+
+Each value in the table is divisible by $25$, as Theorem~\ref{thm:main} requires.
+
+\section*{Funding}
+The author received no funding for this work.
+
+\appendix
+\section{The ten iterates}\label{app:iterates}
+
+We list the computation behind Lemma~\ref{lem:T10}. Starting from $P_0=10A^3+5AX-9A$ and putting $P_{j+1}=T(P_j)$, with $T$ as in~\eqref{eq:T}, we obtain in $R=(\Z/25\Z)[A,X,Y]$, with coefficients written as integers in $[-12,12]$:
+\begin{align*}
+P_1&=5A^6-10A^4X-5A^4-5A^2X-10A^2+10AY+10X+11,\\
+P_2&=10A^7+10A^5+5A^3X+6A^3,\\
+P_3&=-10A^{10}+10A^8+5A^6X-2A^6-10A^4X-5A^3Y+5A^2X+3A^2,\\
+P_4&=-10A^{13}+5A^{11}-10A^9X+10A^9-5A^7X+10A^6Y-10A^5X-5A^5\\
+&\qquad-5A^3X+10A^2Y-10AX+A,\\
+P_5&=-5A^{16}+10A^{12}+10A^8-10A^2-5X-4,\\
+P_6&=10A^{15}+5A^7+10A^5+5A^3X+6A^3-5AX-5A+10Y,\\
+P_7&=10A^{18}-5A^{10}+10A^8+5A^6X+8A^6-5A^4+10A^2X+8A^2,\\
+P_8&=5A^{21}+5A^{17}-5A^{13}+5A^{11}-10A^9X-5A^9-5A^7X+10A^6Y\\
+&\qquad-10A^5X-10A^5-5A^3X-5A^3+10A^2Y+11A,\\
+P_9&=-5A^{16}-5A^{12}-5A^8+10A^6+5A^4X-10A^2X-5AY+5X+6,\\
+P_{10}&=A^3.
+\end{align*}
+The script \texttt{verification/verify.py} in the repository recomputes these iterates. It also derives~\eqref{eq:dA}--\eqref{eq:gamma} from Lemma~\ref{lem:system} and checks Lemma~\ref{lem:id}, Theorem~\ref{thm:twist}, Theorem~\ref{thm:c}, identity~\eqref{eq:bridge} and the table in Section~\ref{sec:125} on initial segments of the $q$-expansions.
+
+\begin{thebibliography}{9}
+\bibitem{AD} G.~E.~Andrews and M.~G.~Dastidar, \emph{$p(5n+4)$ again}, Ramanujan J.\ \textbf{69} (2026), Article~26. doi:10.1007/s11139-025-01280-7.
+\bibitem{BS1} G.~Bardhan and N.~Saikia, \emph{Some new congruences and identities for $\mathrm{SOME}(n)$, $\mathrm{DSOME}(n)$, $\overline{\mathrm{SOME}}(n)$ functions and analogues}, arXiv:2606.31264, 2026.
+\bibitem{BS2} G.~Bardhan and N.~Saikia, \emph{Proofs of the conjectures on $\mathrm{SOME}(n)$ and $\mathrm{DSOME}(n)$ functions related to integer partitions}, arXiv:2608.08524, 2026.
+\bibitem{Ono} K.~Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conference Series in Mathematics, vol.~102, American Mathematical Society, Providence, RI, 2004.
+\bibitem{Ram} S.~Ramanujan, \emph{On certain arithmetical functions}, Trans.\ Cambridge Philos.\ Soc.\ \textbf{22} (1916), 159--184.
+\bibitem{Sturm} J.~Sturm, \emph{On the congruence of modular forms}, in: Number Theory (New York, 1984--1985), Lecture Notes in Math.\ \textbf{1240}, Springer, Berlin, 1987, pp.~275--280.
+\bibitem{WY} L.~Wang and Y.~Yang, \emph{The smallest parts function associated with $\omega(q)$}, Int.\ J.\ Number Theory \textbf{18} (2022), no.~10, 2279--2297. doi:10.1142/S1793042122501160.
+\end{thebibliography}
+
+\end{document}
